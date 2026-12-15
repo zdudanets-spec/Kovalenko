@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition="'$(MSBuildRuntimeType)' == 'Full' Or $([MSBuild]::VersionLessThan('$(MSBuildVersion)', '18.0'))">net8.0</TargetFramework>
+    <TargetFramework Condition="'$(MSBuildProjectName)' == 'RaceLog'">$(TargetFramework)-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>
