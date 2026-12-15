@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:PilotNotes.Core;assembly=PilotNotes.Core"
+        x:Class="NotesAvalonia.MainWindow"
+        x:DataType="core:NotesViewModel"
+        Title="Заметки пилота (Avalonia)" Width="450" Height="600">
+
+	<Grid Margin="16" RowDefinitions="Auto, Auto, *, Auto, Auto, Auto, Auto" RowSpacing="8">
+
+		<!-- Поля ввода -->
+		<TextBox Grid.Row="0" Text="{Binding Draft, Mode=TwoWay}" Watermark="Новая заметка" />
+		<TextBox Grid.Row="1" Text="{Binding Query, Mode=TwoWay}" Watermark="Поиск..." />
+
+		<!-- Список заметок -->
+		<ListBox Grid.Row="2" ItemsSource="{Binding VisibleNotes}" SelectedItem="{Binding SelectedNote, Mode=TwoWay}">
+			<ListBox.ItemTemplate>
+				<DataTemplate x:DataType="core:Note">
+					<TextBlock Text="{Binding Text}" Padding="4" />
+				</DataTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
+
+		<!-- Кнопки -->
+		<Grid Grid.Row="3" ColumnDefinitions="*, *, *" ColumnSpacing="8">
+			<Button Grid.Column="0" Content="Добавить" Command="{Binding AddCommand}" />
+			<Button Grid.Column="1" Content="Удалить" Command="{Binding DeleteCommand}" />
+			<Button Grid.Column="2" Content="Найти" Command="{Binding SearchCommand}" />
+		</Grid>
+
+		<Grid Grid.Row="4" ColumnDefinitions="*, *, *" ColumnSpacing="8">
+			<Button Grid.Column="0" Content="Сброс" Command="{Binding ResetSearchCommand}" />
+			<Button Grid.Column="1" Content="Сохранить" Command="{Binding SaveCommand}" />
+			<Button Grid.Column="2" Content="Загрузить" Command="{Binding LoadCommand}" />
+		</Grid>
+
+		<!-- Статус -->
+		<TextBlock Grid.Row="5" Text="{Binding CountText}" />
+		<TextBlock Grid.Row="6" Text="{Binding Status}" Foreground="Red" />
+	</Grid>
+</Window>
