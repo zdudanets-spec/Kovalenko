@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(BaseTfm)-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained Condition="'$(BaseTfm)'=='net8.0'">false</WindowsAppSDKSelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationTitle>Отзывы о заездах</ApplicationTitle>
+    <ApplicationId>ru.labs.racefeedback</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Feedback.Core/Feedback.Core.csproj" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" Condition="'$(BaseTfm)'=='net10.0'" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="8.0.72" Condition="'$(BaseTfm)'=='net8.0'" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <BaseTfm>net10.0</BaseTfm>
+    <BaseTfm Condition="$([MSBuild]::VersionLessThan('$(MSBuildVersion)', '18.0'))">net8.0</BaseTfm>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+</Project>

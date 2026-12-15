@@ -1,0 +1,45 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:core="clr-namespace:Feedback.Core;assembly=Feedback.Core" x:Class="Feedback.Maui.MainPage"
+ x:DataType="core:FeedbackViewModel" BackgroundColor="#F2F6FA">
+ <ContentPage.Resources>
+  <Style TargetType="Label"><Setter Property="TextColor" Value="#19354C"/><Setter Property="VerticalTextAlignment" Value="Center"/></Style>
+  <Style TargetType="Button"><Setter Property="BackgroundColor" Value="#135666"/><Setter Property="TextColor" Value="White"/><Setter Property="CornerRadius" Value="6"/><Setter Property="Padding" Value="15,8"/></Style>
+ </ContentPage.Resources>
+ <Grid Padding="24,16" RowDefinitions="42,42,44,6,36,48,30,*,42,42" RowSpacing="6">
+  <Label Text="Отзывы о заездах" FontSize="26" FontAttributes="Bold"/>
+  <Label Text="ЛР 05   /   MAUI" HorizontalOptions="End" TextColor="#087972"/>
+  <Grid Grid.Row="1" ColumnDefinitions="*,190" ColumnSpacing="12">
+   <Entry Text="{Binding InputText}" Placeholder="Введите отзыв" IsEnabled="{Binding Available}" TextColor="#19354C" BackgroundColor="White"/>
+   <Picker Grid.Column="1" ItemsSource="{Binding Engines}" SelectedItem="{Binding Engine}" IsEnabled="{Binding Available}" TextColor="#19354C" BackgroundColor="White"/>
+  </Grid>
+  <HorizontalStackLayout Grid.Row="2" Spacing="10">
+   <Button Text="Анализировать" Command="{Binding AnalyzeCommand}"/>
+   <Button Text="Набор из 24" Command="{Binding BatchCommand}"/>
+   <Button Text="Отмена" Command="{Binding CancelCommand}"/>
+   <CheckBox Color="#00766C" IsChecked="{Binding ObservationMode}" IsEnabled="{Binding Available}"/>
+   <Label Text="Режим наблюдения"/>
+   <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#00766C"/>
+  </HorizontalStackLayout>
+  <ProgressBar Grid.Row="3" Progress="{Binding ProgressFraction}" ProgressColor="#00766C"/>
+  <Label Grid.Row="4" Text="{Binding Result}" FontSize="19" FontAttributes="Bold" TextColor="#00766C"/>
+  <Label Grid.Row="5" Text="{Binding DebugText}" MaxLines="2" LineBreakMode="TailTruncation"/>
+  <Label Grid.Row="6" Text="{Binding CountText}" FontSize="17" FontAttributes="Bold"/>
+  <CollectionView Grid.Row="7" ItemsSource="{Binding History}" BackgroundColor="White" ItemsUpdatingScrollMode="KeepLastItemInView">
+   <CollectionView.ItemTemplate>
+    <DataTemplate x:DataType="core:PredictionRecord">
+     <Grid ColumnDefinitions="*,Auto" Padding="12,9" ColumnSpacing="16">
+      <Label Text="{Binding Text}" LineBreakMode="TailTruncation"/>
+      <Label Grid.Column="1" Text="{Binding Summary}" TextColor="#135666"/>
+     </Grid>
+    </DataTemplate>
+   </CollectionView.ItemTemplate>
+  </CollectionView>
+  <HorizontalStackLayout Grid.Row="8" Spacing="12">
+   <Button Text="Сохранить" Command="{Binding SaveCommand}"/>
+   <Button Text="Загрузить" Command="{Binding LoadCommand}"/>
+   <Button Text="{Binding PingText}" Command="{Binding PingCommand}"/>
+   <Label Text="{Binding SaveState}"/>
+  </HorizontalStackLayout>
+  <Label Grid.Row="9" Text="{Binding Status}" MaxLines="2"/>
+ </Grid>
+</ContentPage>
